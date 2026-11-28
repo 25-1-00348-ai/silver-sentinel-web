@@ -1,0 +1,63 @@
+/*
+ * Design tokens: the only stylesheet that holds raw color, spacing and type values.
+ * Documented in silver-sentinel-specs/Design/UI/UX/design-system.md.
+ */
+:root {
+  color-scheme: light dark;
+
+  --color-bg: #f7f9f9;
+  --color-surface: #ffffff;
+  --color-text: #16211f;
+  --color-text-muted: #4d5f5c;
+  --color-border: #d5dfdd;
+  --color-brand: #0b6158;
+  --color-brand-strong: #084a43;
+  --color-on-brand: #ffffff;
+  --color-focus: #b35c00;
+  --color-backdrop: rgb(0 0 0 / 55%);
+
+  --space-1: 0.25rem;
+  --space-2: 0.5rem;
+  --space-3: 0.75rem;
+  --space-4: 1rem;
+  --space-5: 1.5rem;
+  --space-6: 2rem;
+  --space-7: 3rem;
+
+  --font-sans: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  --font-mono: ui-monospace, "Cascadia Mono", Consolas, monospace;
+  --text-sm: 0.875rem;
+  --text-md: 1rem;
+  --text-lg: 1.25rem;
+  --text-xl: 1.5rem;
+  --text-2xl: 2rem;
+  --leading-tight: 1.25;
+  --leading-normal: 1.6;
+  --weight-regular: 400;
+  --weight-bold: 700;
+
+  --radius-sm: 0.375rem;
+  --radius-md: 0.75rem;
+  --border-width: 1px;
+  --shadow-raised: 0 0.5rem 1.5rem rgb(0 0 0 / 18%);
+  --focus-width: 3px;
+  --size-control: 2.75rem;
+  --size-icon: 2rem;
+  --width-text: 44rem;
+  --width-page: 64rem;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --color-bg: #0f1716;
+    --color-surface: #172220;
+    --color-text: #e8f0ee;
+    --color-text-muted: #a9bcb8;
+    --color-border: #2f423e;
+    --color-brand: #6fd0c2;
+    --color-brand-strong: #9be0d5;
+    --color-on-brand: #05211d;
+    --color-focus: #ffb454;
+    --color-backdrop: rgb(0 0 0 / 70%);
+  }
+}
