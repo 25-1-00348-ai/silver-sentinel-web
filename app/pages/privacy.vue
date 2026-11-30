@@ -14,8 +14,9 @@ definePageMeta({ layout: 'legal', title: 'Privacy Policy' })
   <h2>What happens today</h2>
   <p>
     This website has no sign-in, forms, analytics or advertising, and it does not ask for your location.
-    The {{ site.name }} server is not available yet. Our hosting provider processes technical request data to
-    deliver the website to you, and your cookie choice stays in your browser so we do not ask again. If you
+    The website passes requests to its <code>/api</code> addresses, with your IP address and browser details,
+    on to the {{ site.name }} server; its pages do not show information from the server yet. Our hosting
+    provider processes technical request data to deliver the website and run the server, and your cookie choice stays in your browser so we do not ask again. If you
     email us, we receive your address and your message, and use them to answer you and handle your request.
   </p>
 
@@ -76,8 +77,7 @@ definePageMeta({ layout: 'legal', title: 'Privacy Policy' })
     <p><a :href="party.policy" rel="noopener noreferrer">{{ party.name }} privacy policy</a></p>
   </section>
   <p>
-    These providers may process data outside the Philippines. A provider to run our server has not been
-    chosen; we will add it here before using it.
+    These providers may process data outside the Philippines.
   </p>
 
   <h2>Your rights</h2>
