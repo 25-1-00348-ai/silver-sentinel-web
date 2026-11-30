@@ -4,7 +4,7 @@ export const site = {
   operator: 'Dasaka',
   url: 'https://silver-sentinel-web.vercel.app',
   contactEmail: 'teamdasaka@gmail.com',
-  effectiveDate: 'November 29, 2026',
+  effectiveDate: 'November 30, 2026',
   copyrightYear: 2026,
 }
 

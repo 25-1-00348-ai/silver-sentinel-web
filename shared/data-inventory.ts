@@ -123,8 +123,8 @@ export interface ThirdParty {
 export const thirdParties: ThirdParty[] = [
   {
     name: 'Vercel',
-    role: 'Hosts this website.',
-    data: 'It receives your IP address, browser details and the pages you request in order to serve the site, and keeps server logs.',
+    role: 'Hosts this website and the Dasaka server.',
+    data: 'It receives your IP address, browser details and the pages you request in order to serve the site and run the server, and keeps server logs.',
     status: 'Used whenever you visit the published site.',
     policy: 'https://vercel.com/legal/privacy-policy',
   },

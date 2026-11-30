@@ -10,6 +10,12 @@ if (missing.length > 0) {
 
 export default defineNuxtConfig({
   compatibilityDate: '2026-11-28',
+  // Private: server only, never under `public`. Read at build time, so redeploy after changing one.
+  runtimeConfig: {
+    apiBase: process.env.SILVER_SENTINEL_API_BASE ?? '',
+    webProxyKey: process.env.SILVER_SENTINEL_WEB_PROXY_KEY ?? '',
+    apiProxyKey: process.env.SILVER_SENTINEL_API_PROXY_KEY ?? '',
+  },
   telemetry: false,
   devtools: { enabled: false },
   css: ['~/assets/css/tokens.css', '~/assets/css/base.css'],

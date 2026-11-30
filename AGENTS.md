@@ -41,3 +41,10 @@ Tokens live only in `app/assets/css/tokens.css`. See
 
 Prerender static pages (`routeRules` in `nuxt.config.ts`). Server functions are capped at 10 s, so
 keep server routes light. A production build fails while `shared/site.ts` has `<PLACEHOLDERS>`.
+
+## API proxy
+
+Browsers call only same-origin `/api/*`; `server/api/[...path].ts` forwards to the back-end.
+Add every new path and method to the allow-list in `server/utils/proxy.ts`, or it redirects to `/`.
+`SILVER_SENTINEL_API_BASE` and the two `SILVER_SENTINEL_*_PROXY_KEY` values are private
+`runtimeConfig` only (see `.env.example`). Never put them under `public` or in browser code.

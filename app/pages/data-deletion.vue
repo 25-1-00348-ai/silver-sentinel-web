@@ -35,7 +35,7 @@ const mailto = deletionMailto(site)
     <li>Statistics that do not name you are kept.</li>
   </ul>
   <p>
-    The {{ site.name }} server is not available yet, so there may be no account to delete. See the
+    Sign-in is not available yet, so there may be no account to delete. See the
     <NuxtLink to="/privacy">Privacy Policy</NuxtLink> for what the server will record.
   </p>
 
