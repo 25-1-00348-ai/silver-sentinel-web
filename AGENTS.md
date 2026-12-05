@@ -48,3 +48,10 @@ Browsers call only same-origin `/api/*`; `server/api/[...path].ts` forwards to t
 Add every new path and method to the allow-list in `server/utils/proxy.ts`, or it redirects to `/`.
 `SILVER_SENTINEL_API_BASE` and the two `SILVER_SENTINEL_*_PROXY_KEY` values are private
 `runtimeConfig` only (see `.env.example`). Never put them under `public` or in browser code.
+
+## Addresses and sharing tags
+
+The site is https://silver-sentinel-web.vercel.app and the back-end is
+https://silver-sentinel-api.vercel.app. Set the first in `shared/site.ts` (canonical and Open Graph
+URLs) and the second only through `SILVER_SENTINEL_API_BASE`. `shared/seo.ts` builds the tags;
+`public/og-image.png` and `public/logo.png` are placeholders drawn from `icon.svg`.
