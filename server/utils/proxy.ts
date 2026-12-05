@@ -9,6 +9,7 @@ const TIMEOUT_MS = 9000
 
 const ID = '[0-9a-fA-F]{8}(?:-[0-9a-fA-F]{4}){3}-[0-9a-fA-F]{12}'
 const ADMIN = '(?:bus-types|routes|stops|route-stops|schedules|fares|settings)'
+const TABLE = '(?:account|bus_type|route|stop|route_stop|baseline_schedule|baseline_fare|report|report_response|current_value|moderation_item|favorite|audit_log|app_setting|analytics_daily)'
 
 /** Only these reach the back-end. Reporting is Android only, so it is not listed. */
 const ALLOWED: [methods: string, path: string][] = [
@@ -18,10 +19,12 @@ const ALLOWED: [methods: string, path: string][] = [
   ['POST', 'me/(?:consent|deletion)'],
   ['GET POST', 'me/favorites'],
   ['DELETE', `me/favorites/${ID}`],
-  ['GET', 'moderation/(?:queue|contributors|audit-log)'],
+  ['GET', 'moderation/(?:queue|contributors|audit-log|low-confidence)'],
   ['POST', `moderation/queue/${ID}/decision`],
   ['POST', `moderation/contributors/${ID}/(?:suspend|reinstate)`],
-  ['GET', 'admin/analytics'],
+  ['GET', 'admin/(?:analytics|sync/full)'],
+  ['GET POST', `sync/${TABLE}`],
+  ['GET', `sync/${TABLE}/count`],
   ['GET POST', `admin/${ADMIN}`],
   ['POST', `admin/reports/${ID}/confirm-fare`],
 ]
