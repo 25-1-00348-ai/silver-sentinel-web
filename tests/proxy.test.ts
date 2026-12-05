@@ -55,6 +55,18 @@ describe('API proxy', () => {
     })
   })
 
+  it.each([
+    ['GET', '/api/moderation/low-confidence'],
+    ['GET', '/api/admin/sync/full?cursor=abc'],
+    ['GET', '/api/sync/stop?since=2026-01-01T00%3A00%3A00Z'],
+    ['GET', '/api/sync/favorite/count'],
+    ['POST', '/api/sync/favorite'],
+  ])('forwards %s %s', async (method, url) => {
+    const send = backend()
+    expect((await proxyApi(ask({ method, url }), config, send)).status).toBe(200)
+    expect(send).toHaveBeenCalledOnce()
+  })
+
   it.each([null, '', 'wrong'])('withholds a response whose API key is %j', async (key) => {
     await expectUnavailable(await proxyApi(ask(), config, backend(key)))
   })
@@ -90,6 +102,8 @@ describe('API proxy', () => {
     ['GET', '/api/routes/../cron/retention'],
     ['GET', '/api/routes/%2e%2e/cron/retention'],
     ['OPTIONS', '/api/health'],
+    ['GET', '/api/sync/schema_version'],
+    ['DELETE', '/api/sync/stop'],
   ])('redirects %s %s home without calling the back-end', async (method, url) => {
     const send = backend()
     const response = await proxyApi(ask({ method, url }), config, send)
