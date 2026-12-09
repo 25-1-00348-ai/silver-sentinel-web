@@ -13,15 +13,21 @@ definePageMeta({ layout: 'legal', title: 'Privacy Policy' })
 
   <h2>What happens today</h2>
   <p>
-    This website has no sign-in, forms, analytics or advertising, and it does not ask for your location.
-    The website passes requests to its <code>/api</code> addresses, with your IP address and browser details,
-    on to the {{ site.name }} server; its pages do not show information from the server yet. Our hosting
-    provider processes technical request data to deliver the website and run the server, and your cookie choice stays in your browser so we do not ask again. If you
-    email us, we receive your address and your message, and use them to answer you and handle your request.
+    This website has no sign-in, user-submission forms, analytics or advertising, and it does not ask for
+    your location. It provides project and policy pages and an API proxy, but no transit-browsing screens.
+    The API proxy passes your requests, with your IP address and browser details, on to the {{ site.name }}
+    server. The Android app currently supports guest browsing of routes, stops, schedules and fares. Vercel
+    hosts the website and API and processes technical request data to serve them. Your cookie choice stays in your
+    browser and is not sent to us. If you email us, we receive your address and message to answer you and
+    handle your request.
   </p>
 
-  <h2>What the server will record</h2>
-  <p>When the server is available, you will be able to browse without signing in. It will record:</p>
+  <h2>What the server records</h2>
+  <p>
+    The API and database are live. When the relevant API features are used, the server records the
+    information below. Sign-in and contribution are not currently available through the website or Android
+    app.
+  </p>
   <section v-for="record in serverRecords" :key="record.title">
     <h3>{{ record.title }}</h3>
     <p>{{ record.items }}</p>
@@ -30,44 +36,44 @@ definePageMeta({ layout: 'legal', title: 'Privacy Policy' })
 
   <h2>Location</h2>
   <p>
-    The Android app will read your phone’s location once, only when you submit a report, to check that you
-    are within about 300 m of the stop or route. There is no continuous tracking, and your coordinates are
-    not stored or logged. You can pick your stop from a list instead; the report is then marked as
-    “location not verified”.
+    When a report includes coordinates, the API uses them to check that the location reading is accurate
+    within 50 m and within about 300 m of a stop on the route. Coordinates are not stored or logged; the
+    report records only whether the location was verified. A report can instead identify a stop selected
+    from a list and is then marked “location not verified”. The current Android app does not request
+    location or submit reports.
   </p>
 
   <h2>On your device</h2>
   <p>
-    The Android app will keep recently viewed routes, stops and schedules for offline use, and may hold an
-    unsent report for up to 5 minutes. For this website, see the
-    <NuxtLink to="/cookies">Cookie Policy</NuxtLink>.
+    The Android app does not currently cache transit data for offline use or queue reports. For browser
+    storage used by this website, see the <NuxtLink to="/cookies">Cookie Policy</NuxtLink>.
   </p>
 
   <h2>How we use it</h2>
   <ul>
-    <li>To sign you in and keep your preferences and favorites.</li>
-    <li>To show riders live arrival, occupancy and fare information.</li>
-    <li>To limit spam and abuse, moderate reports and suspend people who repeatedly report false information.</li>
-    <li>To produce basic statistics about how well the service works.</li>
-    <li>To keep an audit record of what moderators and administrators do.</li>
+    <li>To manage accounts, consent, language preferences and saved favorites when those features are used.</li>
+    <li>To provide route, schedule, fare and live information through the API.</li>
+    <li>To limit spam and abuse, moderate reports and suspend repeat offenders when contribution features are used.</li>
+    <li>To produce basic service statistics and keep an audit record of moderator and administrator actions.</li>
   </ul>
   <p>
-    At first sign-in you will see a consent screen and a plain-language privacy notice. We do not sell your
-    data and we show no ads.
+    The API requires consent before accepting reports or responses. These sign-in and contribution flows are
+    not currently available through the apps. We do not sell your data and this website shows no ads.
   </p>
 
   <h2>Automatic decisions</h2>
   <p>
-    The server will give each contributor a trust weight that affects how much their reports count. It starts
-    at 1, rises to at most 3 as others confirm your reports, and drops to 0 when a report is hidden as false.
-    Three hidden reports in 30 days will suspend your account automatically until a moderator reviews it.
+    The server assigns contributors a trust weight that affects how much their reports count. It starts at
+    1, rises to at most 3 as others confirm reports, and drops to 0 when a report is hidden as false. Three
+    hidden reports in 30 days suspend an account automatically until a moderator reviews it.
   </p>
 
   <h2>Who can see it</h2>
   <p>
     Reports show the bus or stop, never the reporter. A report is linked to an internal account identifier
     only to control abuse, and that link is never shown to other users. Moderators and administrators handle
-    reports and accounts according to their role. Apps will reach the database only through our server.
+    reports and accounts according to their role. The website and Android app access the database only
+    through our server.
   </p>
 
   <h2>Third parties</h2>

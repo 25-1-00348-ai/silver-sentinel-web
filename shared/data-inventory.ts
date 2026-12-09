@@ -1,7 +1,8 @@
 /**
  * Single source for what the policies disclose. Change this in the same commit as
  * any change to browser storage, the database schema or a third-party service.
- * Server records follow silver-sentinel-specs/Development/migration/v1.0.0.sql;
+ * Server records follow silver-sentinel-specs/Development/migration/v1.0.0.sql
+ * and its forward migrations;
  * retention and thresholds follow Analysis/business-logic-v1.1.md.
  */
 
@@ -130,16 +131,16 @@ export const thirdParties: ThirdParty[] = [
   },
   {
     name: 'Supabase',
-    role: 'Will host the database behind the Dasaka server.',
-    data: 'It will store the server records listed in our Privacy Policy.',
-    status: 'Planned. Not connected to this website.',
+    role: 'Provides the PostgreSQL database used by the Dasaka server.',
+    data: 'Stores the server records listed in this Privacy Policy.',
+    status: 'Used by the live API; database access is server-side.',
     policy: 'https://supabase.com/privacy',
   },
   {
     name: 'Google',
-    role: 'Will provide Google Sign-In.',
-    data: 'Google will handle your sign-in and give us your account identifier, email address and display name.',
-    status: 'Planned. This website has no sign-in.',
+    role: 'Provides identity verification for Google Sign-In.',
+    data: 'If sign-in is enabled in an app, the API verifies a Google ID token and stores your Google account identifier, verified email address and display name.',
+    status: 'Google Sign-In is not currently available through the website or Android app.',
     policy: 'https://policies.google.com/privacy',
   },
 ]

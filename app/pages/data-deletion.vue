@@ -9,8 +9,8 @@ const mailto = deletionMailto(site)
 
 <template>
   <p>
-    You can ask us to delete your {{ site.name }} account and data. You do not need to sign in to this
-    website to ask.
+    You can ask us to delete your {{ site.name }} account and associated data. You do not need to sign in to
+    this website to ask.
   </p>
 
   <h2>Request by email</h2>
@@ -35,8 +35,9 @@ const mailto = deletionMailto(site)
     <li>Statistics that do not name you are kept.</li>
   </ul>
   <p>
-    Sign-in is not available yet, so there may be no account to delete. See the
-    <NuxtLink to="/privacy">Privacy Policy</NuxtLink> for what the server will record.
+    Google Sign-In is not currently available through the website or Android app, so you may have no
+    account to delete. The API and database are live; see the
+    <NuxtLink to="/privacy">Privacy Policy</NuxtLink> for what the server records when its features are used.
   </p>
 
   <h2>Data in your browser</h2>
