@@ -9,10 +9,11 @@ definePageMeta({ layout: 'legal', title: 'Terms of Use' })
 
   <h2>The service</h2>
   <p>
-    {{ site.name }} is a free service where riders share bus arrival, occupancy and fare information. The pilot
-    covers only the Ormoc to Baybay corridor, in both directions. This website is for viewing information;
-    reporting will be available only in the Android app. The service is still being built, and these terms
-    describe features that are not available yet. {{ site.name }} does not sell tickets.
+    {{ site.name }} is a free service for bus routes, schedules, fares and rider-reported arrival and occupancy
+    information. The pilot covers only the Ormoc to Baybay corridor, in both directions. This website
+    currently provides project and policy pages, not transit-browsing screens. The Android app supports
+    guest browsing of routes, stops, schedules and fares. Sign-in, reporting and other signed-in features are not currently available through the apps.
+    {{ site.name }} does not sell tickets.
   </p>
 
   <h2>Information may be wrong</h2>
@@ -25,28 +26,31 @@ definePageMeta({ layout: 'legal', title: 'Terms of Use' })
 
   <h2>Accounts</h2>
   <p>
-    You can browse without an account. To report, confirm, dispute, flag or save favorites, you will sign in
-    with Google and accept the consent screen.
+    You can browse in the Android app without an account. Google Sign-In and signed-in features are not
+    currently available through the website or Android app. If these features become available, you will
+    need to sign in and accept the privacy notice before contributing.
   </p>
 
   <h2>Reporting rules</h2>
+  <p>When reporting is available through the app, the API applies these rules:</p>
   <ul>
     <li>Report only what you are seeing now.</li>
     <li>Do not submit false or abusive reports or spam, and do not fake your location.</li>
     <li>You may send one report per route and report type every 5 minutes, and 30 reports a day.</li>
     <li>
-      A report is rejected if your phone is not within about 300 m of the stop or route. This check is skipped
-      if you pick your stop from the list because your location is unavailable.
+      A report is rejected if your phone’s location reading is not accurate to within 50 m, or if your phone
+      is not within about 300 m of a stop on the route. These checks are skipped if you pick your stop from
+      the list because your location is unavailable.
     </li>
     <li>A report held offline for more than 5 minutes is discarded.</li>
   </ul>
 
   <h2>Moderation and suspension</h2>
   <p>
-    Reports publish immediately and are moderated afterwards. Moderators may keep, edit or hide reports and
-    suspend or reinstate accounts. Three hidden reports in 30 days suspends your account until a moderator
-    reviews it, and repeat spammers stay suspended. If you are suspended, you will see the reason and an email
-    address for appeals.
+    The API publishes reports immediately for post-submission moderation. Moderators may keep, edit or hide
+    reports and suspend or reinstate accounts. Three hidden reports in 30 days suspend an account until a
+    moderator reviews it, and repeat spammers stay suspended. If these features are enabled for your
+    account, you will see the suspension reason and an email address for appeals.
   </p>
 
   <h2>Ending your use</h2>
